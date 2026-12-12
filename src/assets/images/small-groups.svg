@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Covenant Church Small Groups gathering placeholder">
+  <rect width="1200" height="720" fill="#f7f4ef" />
+  <circle cx="480" cy="330" r="110" fill="#ede7de" />
+  <circle cx="600" cy="330" r="110" fill="#4a5d4e" opacity="0.18" />
+  <circle cx="720" cy="330" r="110" fill="#ede7de" />
+  <text x="600" y="510" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f">
+    Replace with Small Groups Photo (1200×720)
+  </text>
+  <text x="600" y="544" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" fill="#707070">
+    src/assets/images/small-groups.jpg
+  </text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img" aria-label="Covenant Church family worship placeholder 3">
+  <rect width="600" height="750" fill="#ede7de" />
+  <rect x="190" y="180" width="220" height="280" rx="110" fill="#025cef" opacity="0.14" />
+  <text x="300" y="675" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="16" font-weight="600" fill="#0e0c0c">Sunday Welcome Photo 3</text>
+  <text x="300" y="702" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="13" fill="#55524e">src/assets/images/welcome-3.jpg</text>
+</svg>

@@ -1,0 +1,245 @@
+---
+import { Image } from 'astro:assets';
+import { Menu, X } from 'lucide-astro';
+import { CHURCH, PRIMARY_NAV } from '../data/church';
+import covenantLogoWhite from '../assets/images/covenant-logo-white.png';
+import covenantLogoBlue from '../assets/images/covenant-logo-blue.png';
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header
+  id="site-header"
+  data-home={isHome ? 'true' : 'false'}
+  class:list={[
+    'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+    isHome
+      ? 'bg-transparent text-white'
+      : 'bg-white/50 text-ink',
+  ]}
+>
+  <nav
+    aria-label="Primary Navigation"
+    class="mx-auto flex h-[88px] max-w-[1380px] items-center justify-between px-5 sm:px-8"
+  >
+    <!-- Alternating White / Blue Covenant Tallahassee Logos (Trimmed & Larger) -->
+    <a
+      href="/"
+      class="relative flex shrink-0 items-center transition-opacity duration-200 hover:opacity-85"
+      aria-label={`${CHURCH.displayName} Home`}
+    >
+      <Image
+        id="header-logo-white"
+        src={covenantLogoWhite}
+        alt="Covenant Church Tallahassee"
+        class:list={[
+          'h-9 w-auto object-contain sm:h-11 md:h-[46px]',
+          isHome ? 'block' : 'hidden',
+        ]}
+        loading="eager"
+      />
+      <Image
+        id="header-logo-blue"
+        src={covenantLogoBlue}
+        alt="Covenant Church Tallahassee"
+        class:list={[
+          'h-9 w-auto object-contain sm:h-11 md:h-[46px]',
+          isHome ? 'hidden' : 'block',
+        ]}
+        loading="eager"
+      />
+    </a>
+
+    <!-- Grouped Bold Nav Links + Menu Pill Button (No Distortion / No Blur) -->
+    <div class="flex items-center gap-5 lg:gap-6">
+      <ul class="hidden items-center gap-5 lg:flex xl:gap-6">
+        {PRIMARY_NAV.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'nav-link font-display text-[14px] font-bold uppercase tracking-[-0.025em] transition-colors duration-200 xl:text-[15px]',
+                  isHome
+                    ? 'text-white hover:text-white/80'
+                    : active
+                      ? 'text-accent'
+                      : 'text-ink hover:text-accent',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <button
+        type="button"
+        id="header-menu-pill"
+        class="inline-flex items-center gap-2 rounded-[48px] bg-accent px-6 py-3 font-display text-[13px] font-bold uppercase tracking-[-0.01em] text-white shadow-[0_4px_8px_rgba(0,0,0,0.17)] transition-colors duration-200 hover:bg-accent-dark xl:text-[14px]"
+        aria-controls="site-nav-drawer"
+        aria-expanded="false"
+      >
+        <span>Menu</span>
+        <Menu class="h-4 w-4" id="menu-icon-open" aria-hidden="true" />
+        <X class="hidden h-4 w-4" id="menu-icon-close" aria-hidden="true" />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Slide-Down Navigation Drawer -->
+  <div
+    id="site-nav-drawer"
+    class="hidden border-t border-ink/10 bg-warm-base px-6 pb-8 pt-5 text-ink shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+  >
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+          Explore Covenant Church
+        </p>
+        <ul class="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+          <li>
+            <a
+              href="/"
+              class="block rounded-[10px] px-3 py-2.5 font-display text-[16px] font-bold uppercase tracking-[-0.02em] text-ink transition-colors hover:bg-surface-white hover:text-accent"
+            >
+              Home
+            </a>
+          </li>
+          <li>
+            <a
+              href="/visit"
+              class="block rounded-[10px] px-3 py-2.5 font-display text-[16px] font-bold uppercase tracking-[-0.02em] text-ink transition-colors hover:bg-surface-white hover:text-accent"
+            >
+              First Time / Plan a Visit
+            </a>
+          </li>
+          {PRIMARY_NAV.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-[10px] px-3 py-2.5 font-display text-[16px] font-bold uppercase tracking-[-0.02em] transition-colors',
+                    active
+                      ? 'bg-surface-white text-accent'
+                      : 'text-ink hover:bg-surface-white hover:text-accent',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div class="flex flex-col justify-between rounded-[12px] bg-surface-white p-6 md:col-span-5">
+        <div>
+          <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+            Join Us This Sunday
+          </p>
+          <p class="mt-2 font-display text-[20px] font-bold text-ink">
+            {CHURCH.worship.summary}
+          </p>
+          <p class="mt-0.5 text-[15px] text-ink-muted">{CHURCH.worship.details}</p>
+          <p class="mt-3 text-[15px] font-semibold text-ink">{CHURCH.address.full}</p>
+          <p class="mt-0.5 text-[14px] text-ink-muted">{CHURCH.hours.combined}</p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/visit" class="mercy-btn-primary">
+            Plan Your Visit
+          </a>
+          <a href="/events" class="mercy-btn-underline-accent">
+            Upcoming Events
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const logoWhite = document.getElementById('header-logo-white');
+  const logoBlue = document.getElementById('header-logo-blue');
+  const navLinks = document.querySelectorAll('#site-header .nav-link');
+  const menuPill = document.getElementById('header-menu-pill');
+  const drawer = document.getElementById('site-nav-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  const isHome = header?.getAttribute('data-home') === 'true';
+
+  function updateHeaderOnScroll() {
+    if (!header || !isHome) return;
+    const isDrawerOpen = menuPill?.getAttribute('aria-expanded') === 'true';
+    const scrolled = window.scrollY > 40 || isDrawerOpen;
+
+    if (scrolled) {
+      // Pure semi-transparent tint with NO backdrop-blur so text behind stays razor-sharp (like Mercyopaque)
+      header.classList.remove('bg-transparent', 'text-white');
+      header.classList.add('bg-white/50', 'text-ink');
+      logoWhite?.classList.add('hidden');
+      logoWhite?.classList.remove('block');
+      logoBlue?.classList.remove('hidden');
+      logoBlue?.classList.add('block');
+      navLinks.forEach((el) => {
+        el.classList.remove('text-white', 'hover:text-white/80');
+        el.classList.add('text-ink', 'hover:text-accent');
+      });
+    } else {
+      header.classList.add('bg-transparent', 'text-white');
+      header.classList.remove('bg-white/50', 'text-ink');
+      logoWhite?.classList.remove('hidden');
+      logoWhite?.classList.add('block');
+      logoBlue?.classList.add('hidden');
+      logoBlue?.classList.remove('block');
+      navLinks.forEach((el) => {
+        el.classList.add('text-white', 'hover:text-white/80');
+        el.classList.remove('text-ink', 'hover:text-accent');
+      });
+    }
+  }
+
+  if (isHome) {
+    updateHeaderOnScroll();
+    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+  }
+
+  function setMenuOpen(open: boolean) {
+    if (!menuPill || !drawer || !iconOpen || !iconClose) return;
+    menuPill.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    updateHeaderOnScroll();
+  }
+
+  menuPill?.addEventListener('click', () => {
+    const isExpanded = menuPill.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isExpanded);
+  });
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+</script>

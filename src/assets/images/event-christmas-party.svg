@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Christmas Party December 12 at 6 PM">
+  <rect width="800" height="450" fill="#025cef" />
+  <circle cx="670" cy="110" r="140" fill="#ffffff" opacity="0.08" />
+  <circle cx="710" cy="360" r="95" fill="#ffffff" opacity="0.08" />
+  <text x="72" y="132" font-family="Montserrat, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#ffffff" opacity="0.88">DECEMBER 12 · 6:00 PM</text>
+  <text x="72" y="212" font-family="Montserrat, sans-serif" font-size="52" font-weight="800" letter-spacing="-1" fill="#ffffff">CHRISTMAS</text>
+  <text x="72" y="272" font-family="Montserrat, sans-serif" font-size="52" font-weight="200" letter-spacing="-1" fill="#ffffff">PARTY</text>
+  <rect x="72" y="316" width="330" height="46" rx="23" fill="#ffffff" />
+  <text x="237" y="346" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="16" font-weight="700" fill="#025cef">Bring a Fun Gift for Exchange</text>
+</svg>

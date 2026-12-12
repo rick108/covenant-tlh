@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Calendar, Clock, MapPin } from 'lucide-astro';
+
+import Layout from '../layouts/Layout.astro';
+import { CHURCH, UPCOMING_EVENTS } from '../data/church';
+
+import eventDessertImg from '../assets/images/event-dessert-auction.jpg';
+import eventPartyImg from '../assets/images/event-christmas-party.jpg';
+import eventCarolingImg from '../assets/images/event-caroling.jpg';
+import eventEveImg from '../assets/images/event-christmas-eve.jpg';
+
+const eventImages = {
+  dessert: eventDessertImg,
+  party: eventPartyImg,
+  caroling: eventCarolingImg,
+  eve: eventEveImg,
+} as const;
+---
+
+<Layout
+  title={`Upcoming Events | ${CHURCH.displayName} Tallahassee, FL`}
+  description="View upcoming events at Covenant Church in Tallahassee, FL — including the Dessert Auction, Christmas Party, Holiday Basket Delivery & Caroling, and Christmas Eve Service."
+>
+  <!-- Page Header -->
+  <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+        Life at Covenant Church
+      </p>
+      <h1 class="mercy-h1 mt-2 text-ink">
+        Upcoming <span class="font-extralight text-accent">Events</span>
+      </h1>
+      <p class="mt-4 max-w-[680px] text-[16px] leading-[1.65] text-ink-muted">
+        Join us for fellowship, seasonal celebrations, and serving our Tallahassee
+        community together. Everyone is welcome!
+      </p>
+    </div>
+  </section>
+
+  <!-- Full Upcoming Events List -->
+  <section class="pb-10">
+    <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto max-w-[1120px] space-y-10">
+        {UPCOMING_EVENTS.map((event) => (
+          <article
+            id={event.slug}
+            class="grid grid-cols-1 items-center gap-8 border-b border-ink/10 pb-10 last:border-b-0 last:pb-0 md:grid-cols-12"
+          >
+            <div class="overflow-hidden rounded-[10px] bg-warm-base shadow-[0_4px_14px_rgba(14,12,12,0.1)] md:col-span-5">
+              <Image
+                src={eventImages[event.imageKey]}
+                alt={`${event.title} — ${event.dateLabel}`}
+                class="aspect-[16/9] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="md:col-span-7">
+              <div class="flex flex-wrap items-center gap-4 font-display text-[13px] font-bold uppercase tracking-[0.04em] text-accent">
+                <span class="inline-flex items-center gap-1.5">
+                  <Calendar class="h-4 w-4" aria-hidden="true" />
+                  {event.dateLabel}
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-ink-muted">
+                  <Clock class="h-4 w-4 text-accent" aria-hidden="true" />
+                  {event.timeLabel}
+                </span>
+              </div>
+
+              <h2 class="mercy-h3 mt-2 text-[26px] text-ink sm:text-[30px]">
+                {event.title}
+              </h2>
+
+              <p class="mt-3 text-[16px] leading-[1.7] text-ink-muted">
+                {event.summary}
+              </p>
+
+              <p class="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-ink">
+                <MapPin class="h-4 w-4 text-accent" aria-hidden="true" />
+                {event.location}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recurring Weekly & Monthly Rhythm -->
+  <section class="pb-8 pt-4">
+    <div class="mercy-section-card bg-accent px-6 py-12 text-white sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto max-w-[1120px]">
+        <h2 class="mercy-h2 text-white">Weekly &amp; Monthly Gatherings</h2>
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div class="rounded-[10px] bg-white/10 p-6">
+            <p class="font-display text-[12px] font-bold uppercase tracking-[0.06em] text-white/80">
+              Every Sunday
+            </p>
+            <h3 class="mercy-h3 mt-2 text-[20px] text-white">Sunday Worship</h3>
+            <p class="mt-2 text-[14px] text-white/90">
+              10:00 AM at 2221 Old Bainbridge Rd. Casual dress, family-friendly worship.
+            </p>
+          </div>
+
+          <div class="rounded-[10px] bg-white/10 p-6">
+            <p class="font-display text-[12px] font-bold uppercase tracking-[0.06em] text-white/80">
+              Weekly
+            </p>
+            <h3 class="mercy-h3 mt-2 text-[20px] text-white">Small Groups</h3>
+            <p class="mt-2 text-[14px] text-white/90">
+              {CHURCH.ministries.smallGroups.description}
+            </p>
+          </div>
+
+          <div class="rounded-[10px] bg-white/10 p-6">
+            <p class="font-display text-[12px] font-bold uppercase tracking-[0.06em] text-white/80">
+              2nd Saturday &amp; 3rd Wednesday
+            </p>
+            <h3 class="mercy-h3 mt-2 text-[20px] text-white">Food Outreach</h3>
+            <p class="mt-2 text-[14px] text-white/90">
+              {CHURCH.ministries.foodOutreach.description}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <div class="mercy-btn-pair">
+            <a href="/visit" class="mercy-btn-white">
+              Plan Your Visit
+            </a>
+            <a
+              href="/visit"
+              aria-label="Plan Your Visit"
+              class="mercy-btn-icon-white"
+            >
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <a
+            href="/"
+            class="font-display text-[13px] font-semibold uppercase tracking-[0.04em] text-white underline underline-offset-4 hover:opacity-80"
+          >
+            Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

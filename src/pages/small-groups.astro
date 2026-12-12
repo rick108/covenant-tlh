@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Coffee, Heart, Users } from 'lucide-astro';
+
+import Layout from '../layouts/Layout.astro';
+import { CHURCH } from '../data/church';
+
+import smallGroupsImg from '../assets/images/small-groups.jpg';
+import smallGroupTableImg from '../assets/images/small-group-table.jpg';
+import community1Img from '../assets/images/community-1.jpg';
+import community4Img from '../assets/images/community-4.jpg';
+
+const groups = [
+  {
+    icon: Users,
+    badge: 'Weekly Gathering',
+    title: 'Men’s Small Groups',
+    description:
+      'Men encourage one another around Scripture, honest accountability, prayer, and practical Christian living across seasons of work and family.',
+  },
+  {
+    icon: Heart,
+    badge: 'Weekly Gathering',
+    title: 'Women’s Small Groups',
+    description:
+      'Women gather weekly to study God’s Word, share life openly, pray for one another’s families, and build deep, lasting friendships.',
+  },
+  {
+    icon: Coffee,
+    badge: 'Weekly Gathering',
+    title: 'Couples’ Small Groups',
+    description:
+      'Married and engaged couples meet in warm fellowship to strengthen their homes on Scripture, hospitality, and shared prayer.',
+  },
+];
+---
+
+<Layout
+  title={`Small Groups | ${CHURCH.displayName} Tallahassee, FL`}
+  description={`Join weekly Small Groups for Men, Women, and Couples at ${CHURCH.displayName} in Tallahassee, FL.`}
+>
+  <!-- Page Header -->
+  <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+        {CHURCH.ministries.smallGroups.cadence}
+      </p>
+      <h1 class="mercy-h1 mt-2 text-ink">
+        Small <span class="font-extralight text-accent">Groups</span>
+      </h1>
+      <p class="mt-4 max-w-[680px] text-[17px] leading-[1.65] text-ink-muted">
+        {CHURCH.ministries.smallGroups.description}
+      </p>
+    </div>
+  </section>
+
+  <!-- Feature Card -->
+  <section class="pb-8">
+    <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="overflow-hidden rounded-[10px] shadow-[0_8px_24px_rgba(14,12,12,0.1)] lg:col-span-6">
+          <Image
+            src={smallGroupsImg}
+            alt="Smiling couple at Covenant Church Tallahassee"
+            class="aspect-[16/10] w-full object-cover"
+            loading="eager"
+          />
+        </div>
+
+        <div class="lg:col-span-6">
+          <h2 class="mercy-h2 text-accent">
+            Grow Together
+            <br />
+            Every Week
+          </h2>
+          <p class="mt-4 text-[17px] leading-[1.65] text-ink">
+            Church isn’t meant to happen only in rows on Sunday morning. Our weekly Small Groups
+            gather around Scripture, conversation, and prayer so no one walks through life alone.
+          </p>
+
+          <div class="mt-8 grid grid-cols-2 gap-4">
+            <div class="overflow-hidden rounded-[10px] shadow-[0_4px_14px_rgba(14,12,12,0.08)]">
+              <Image
+                src={smallGroupTableImg}
+                alt="Church members seated together at a fellowship table"
+                class="aspect-[16/10] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="overflow-hidden rounded-[10px] shadow-[0_4px_14px_rgba(14,12,12,0.08)]">
+              <Image
+                src={community4Img}
+                alt="Friendly conversation across the table at Covenant Church"
+                class="aspect-[16/10] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Men, Women & Couples -->
+  <section class="py-4 md:py-6">
+    <div class="mercy-section-card bg-accent px-6 py-14 text-white sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto max-w-[1160px]">
+        <h2 class="mercy-h2 text-white">Find Your Group</h2>
+        <div class="mt-9 grid grid-cols-1 gap-7 md:grid-cols-3">
+          {groups.map((group) => {
+            const Icon = group.icon;
+            return (
+              <article class="rounded-[10px] bg-white/10 p-7">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-white/80">
+                    {group.badge}
+                  </span>
+                  <Icon class="h-5 w-5 text-white" aria-hidden="true" />
+                </div>
+                <h3 class="mercy-h3 mt-4 text-[22px] text-white">{group.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.65] text-white/90">{group.description}</p>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-white/20 pt-8">
+          <div class="flex items-center gap-4">
+            <div class="overflow-hidden rounded-full border-2 border-white/40">
+              <Image
+                src={community1Img}
+                alt="Fellowship table gathering at Covenant Church"
+                class="h-14 w-14 object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-[16px] text-white/95">
+              Reach out to find the current weekly meeting time and home group closest to you.
+            </p>
+          </div>
+
+          <div class="mercy-btn-pair">
+            <a href="/contact" class="mercy-btn-white">
+              Join a Group
+            </a>
+            <a
+              href="/contact"
+              aria-label="Join a Group"
+              class="mercy-btn-icon-white"
+            >
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

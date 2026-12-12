@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Calendar, HeartHandshake, MapPin, Users } from 'lucide-astro';
+
+import Layout from '../layouts/Layout.astro';
+import { CHURCH } from '../data/church';
+
+import foodOutreachImg from '../assets/images/food-outreach.jpg';
+import outreachServingImg from '../assets/images/outreach-serving.jpg';
+import community2Img from '../assets/images/community-2.jpg';
+import community5Img from '../assets/images/community-5.jpg';
+
+const impactPoints = [
+  {
+    icon: Calendar,
+    label: '2nd Saturday & 3rd Wednesday',
+    title: 'Twice Every Month',
+    detail:
+      'Our church campus opens to welcome neighbors across Tallahassee on a consistent, dependable monthly rhythm.',
+  },
+  {
+    icon: Users,
+    label: 'Community Impact',
+    title: '~150 Local Families Served',
+    detail:
+      'Every month, volunteers prepare and distribute groceries to roughly 150 households with warmth and dignity.',
+  },
+  {
+    icon: HeartHandshake,
+    label: 'Get Involved',
+    title: 'Hospitality & Prayer',
+    detail:
+      'Volunteers of all ages help pack food tables, load vehicles, greet families by name, and offer prayer.',
+  },
+];
+---
+
+<Layout
+  title={`Food Outreach | ${CHURCH.displayName} Tallahassee, FL`}
+  description={`Covenant Church Food Outreach serves roughly 150 local Tallahassee families every 2nd Saturday and 3rd Wednesday at ${CHURCH.address.full}.`}
+>
+  <!-- Page Header -->
+  <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+        {CHURCH.ministries.foodOutreach.cadence}
+      </p>
+      <h1 class="mercy-h1 mt-2 text-ink">
+        Food <span class="font-extralight text-accent">Outreach</span>
+      </h1>
+      <p class="mt-4 max-w-[700px] text-[17px] leading-[1.65] text-ink-muted">
+        {CHURCH.ministries.foodOutreach.description}
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Photography & Overview -->
+  <section class="pb-8">
+    <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="grid grid-cols-12 gap-4 lg:col-span-6">
+          <div class="col-span-12 overflow-hidden rounded-[10px] shadow-[0_8px_24px_rgba(14,12,12,0.1)]">
+            <Image
+              src={foodOutreachImg}
+              alt="Volunteers preparing food and groceries along tables at Covenant Church"
+              class="aspect-[16/10] w-full object-cover"
+              loading="eager"
+            />
+          </div>
+          <div class="col-span-6 overflow-hidden rounded-[10px] shadow-[0_6px_16px_rgba(14,12,12,0.08)]">
+            <Image
+              src={outreachServingImg}
+              alt="Congregation members organizing packed trays and food tables"
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="col-span-6 overflow-hidden rounded-[10px] shadow-[0_6px_16px_rgba(14,12,12,0.08)]">
+            <Image
+              src={community2Img}
+              alt="Young church volunteer helping organize community food packages"
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <h2 class="mercy-h2 text-accent">
+            Serving Our
+            <br />
+            Neighbors
+          </h2>
+          <p class="mt-4 text-[17px] leading-[1.65] text-ink">
+            Loving our neighbors in Tallahassee means meeting real, practical needs with open hands.
+            Every <strong>2nd Saturday</strong> and <strong>3rd Wednesday</strong>, members of
+            Covenant Church come together at {CHURCH.address.street} to serve roughly{' '}
+            <strong>150 local families</strong>.
+          </p>
+          <p class="mt-3 text-[16px] leading-[1.65] text-ink-muted">
+            Whether you need groceries for your household or want to volunteer alongside our team,
+            we would be honored to welcome you.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-5">
+            <div class="mercy-btn-pair">
+              <a href="/contact" class="mercy-btn-primary">
+                Volunteer or Request Info
+              </a>
+              <a
+                href="/contact"
+                aria-label="Volunteer or Request Info"
+                class="mercy-btn-icon-primary"
+              >
+                <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+            <a
+              href={CHURCH.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mercy-btn-underline-accent"
+            >
+              <MapPin class="h-4 w-4" aria-hidden="true" />
+              Campus Location
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Highlights Section -->
+  <section class="py-4 md:py-6">
+    <div class="mercy-section-card bg-accent px-6 py-14 text-white sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto max-w-[1160px]">
+        <div class="grid grid-cols-1 gap-7 md:grid-cols-3">
+          {impactPoints.map((point) => {
+            const Icon = point.icon;
+            return (
+              <article class="rounded-[10px] bg-white/10 p-7">
+                <p class="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-white/80">
+                  {point.label}
+                </p>
+                <div class="mt-4 flex items-center gap-3">
+                  <Icon class="h-5 w-5 text-white" aria-hidden="true" />
+                  <h3 class="mercy-h3 text-[21px] text-white">{point.title}</h3>
+                </div>
+                <p class="mt-3 text-[15px] leading-[1.65] text-white/90">{point.detail}</p>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-white/20 pt-8">
+          <div class="flex items-center gap-4">
+            <div class="overflow-hidden rounded-full border-2 border-white/40">
+              <Image
+                src={community5Img}
+                alt="Fellowship and outreach preparation table"
+                class="h-14 w-14 object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-[16px] text-white/95">
+              Call our church office at <strong>{CHURCH.phone.display}</strong> for current distribution
+              hours or volunteer arrival times.
+            </p>
+          </div>
+          <a href={CHURCH.phone.href} class="mercy-btn-underline-light">
+            Call {CHURCH.phone.display}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

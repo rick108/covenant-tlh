@@ -1,0 +1,193 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, BookOpen, HeartHandshake, MapPin, Users } from 'lucide-astro';
+
+import Layout from '../layouts/Layout.astro';
+import { CHURCH } from '../data/church';
+
+import visitCardImg from '../assets/images/visit-card.jpg';
+import sanctuaryCloseImg from '../assets/images/sanctuary-window-close.jpg';
+import smallGroupsImg from '../assets/images/small-groups.jpg';
+import community5Img from '../assets/images/community-5.jpg';
+
+const pillars = [
+  {
+    icon: BookOpen,
+    title: 'Rooted in Scripture',
+    description:
+      'Every Sunday gathering centers on faithful, practical teaching from God’s Word so our congregation grows deeper in knowing Christ.',
+  },
+  {
+    icon: Users,
+    title: 'Warm Fellowship',
+    description:
+      'From Sunday morning worship to weekly Small Groups for Men, Women, and Couples, every generation has a place to belong.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Serving Tallahassee',
+    description:
+      'Twice every month our Food Outreach shares groceries, prayer, and encouragement with roughly 150 local families across our city.',
+  },
+];
+---
+
+<Layout
+  title={`Our Story | ${CHURCH.displayName} Tallahassee, FL`}
+  description={`Learn more about ${CHURCH.displayName} (${CHURCH.legalName}) in Tallahassee, FL — ${CHURCH.tagline}. Join us Sundays at 10:00 AM at 2221 Old Bainbridge Rd.`}
+>
+  <!-- Page Header -->
+  <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+        {CHURCH.legalName} · Tallahassee, FL
+      </p>
+      <h1 class="mercy-h1 mt-2 text-ink">
+        Knowing Christ <span class="font-extralight text-accent">&amp;</span> Making Him Known
+      </h1>
+      <p class="mt-4 max-w-[700px] text-[17px] leading-[1.65] text-ink-muted">
+        Whether you have walked with Christ for decades or are exploring faith for the first
+        time, Covenant Church is a family-friendly congregation gathering on Old Bainbridge Rd
+        around Scripture, worship, and neighborhood care.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission & Sanctuary Feature -->
+  <section class="pb-8">
+    <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="overflow-hidden rounded-[10px] bg-warm-base shadow-[0_8px_24px_rgba(14,12,12,0.1)] lg:col-span-6">
+          <Image
+            src={visitCardImg}
+            alt="Stained-glass window and wooden sanctuary arches at Covenant Church"
+            class="aspect-[16/10] w-full object-cover"
+            loading="eager"
+          />
+        </div>
+
+        <div class="lg:col-span-6">
+          <h2 class="mercy-h2 text-accent">
+            A Church To
+            <br />
+            Call Home
+          </h2>
+          <p class="mt-4 text-[17px] leading-[1.65] text-ink">
+            At {CHURCH.displayName} ({CHURCH.legalName}), everything we do flows from our mission:
+            <strong> “{CHURCH.tagline}.”</strong> We gather each Sunday at 10:00 AM with a welcoming,
+            casual atmosphere where neighbors and families come together to worship God and care
+            for one another.
+          </p>
+          <p class="mt-3 text-[16px] leading-[1.65] text-ink-muted">
+            Outside Sunday mornings, life happens around tables in Small Groups and alongside our
+            neighbors during Food Outreach every 2nd Saturday and 3rd Wednesday.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <div class="mercy-btn-pair">
+              <a href="/visit" class="mercy-btn-primary">
+                Plan Your Visit
+              </a>
+              <a
+                href="/visit"
+                aria-label="Plan Your Visit"
+                class="mercy-btn-icon-primary"
+              >
+                <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+            <a
+              href={CHURCH.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mercy-btn-underline-accent"
+            >
+              <MapPin class="h-4 w-4" aria-hidden="true" />
+              Directions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Pillars -->
+  <section class="py-4 md:py-6">
+    <div class="mercy-section-card bg-accent px-6 py-14 text-white sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto max-w-[1160px]">
+        <h2 class="mercy-h2 text-white">What Shapes Us</h2>
+        <div class="mt-9 grid grid-cols-1 gap-7 md:grid-cols-3">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <article class="rounded-[10px] bg-white/10 p-7">
+                <div class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-accent">
+                  <Icon class="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 class="mercy-h3 mt-5 text-[22px] text-white">{pillar.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.65] text-white/90">
+                  {pillar.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Life Together -->
+  <section class="pb-8 pt-4">
+    <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto max-w-[1160px]">
+        <div class="grid grid-cols-1 gap-7 md:grid-cols-3">
+          <div class="overflow-hidden rounded-[10px] shadow-[0_6px_18px_rgba(14,12,12,0.1)]">
+            <Image
+              src={sanctuaryCloseImg}
+              alt="Detail of Covenant Church stained-glass sanctuary window"
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-[10px] shadow-[0_6px_18px_rgba(14,12,12,0.1)]">
+            <Image
+              src={smallGroupsImg}
+              alt="Smiling couple at Covenant Church fellowship gathering"
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-[10px] shadow-[0_6px_18px_rgba(14,12,12,0.1)]">
+            <Image
+              src={community5Img}
+              alt="Church family gathering together in the fellowship hall"
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-ink/10 pt-8">
+          <div>
+            <h3 class="mercy-h3 text-[22px] text-ink">Come join us this Sunday</h3>
+            <p class="mt-1 text-[16px] text-ink-muted">
+              {CHURCH.worship.full} · {CHURCH.address.full}
+            </p>
+          </div>
+          <div class="mercy-btn-pair">
+            <a href="/contact" class="mercy-btn-primary">
+              Connect With Us
+            </a>
+            <a
+              href="/contact"
+              aria-label="Connect With Us"
+              class="mercy-btn-icon-primary"
+            >
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

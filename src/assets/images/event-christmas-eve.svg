@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Christmas Eve Candlelight Service December 24 at 6 PM">
+  <rect width="800" height="450" fill="#0e0c0c" />
+  <circle cx="640" cy="225" r="170" fill="#025cef" opacity="0.22" />
+  <text x="72" y="132" font-family="Montserrat, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#4a8af4">DECEMBER 24 · 6:00 PM</text>
+  <text x="72" y="208" font-family="Montserrat, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#ffffff">CHRISTMAS EVE</text>
+  <text x="72" y="264" font-family="Montserrat, sans-serif" font-size="46" font-weight="200" letter-spacing="-1" fill="#ffffff">CANDLELIGHT SERVICE</text>
+  <text x="72" y="334" font-family="Open Sans, sans-serif" font-size="20" fill="#d6d6d6">Celebrate the birth of our Savior</text>
+</svg>

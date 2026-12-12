@@ -1,0 +1,149 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Facebook, Youtube } from 'lucide-astro';
+
+import Layout from '../layouts/Layout.astro';
+import { CHURCH } from '../data/church';
+
+import sermonPulpitImg from '../assets/images/sermon-pulpit.jpg';
+import community6Img from '../assets/images/community-6.jpg';
+---
+
+<Layout
+  title={`Sermons | ${CHURCH.displayName} Tallahassee, FL`}
+  description={`Watch recent Sunday messages from ${CHURCH.displayName} in Tallahassee, FL via our YouTube sermon playlist and Facebook page.`}
+>
+  <!-- Page Header -->
+  <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+        Biblical Teaching · Updated Weekly
+      </p>
+      <h1 class="mercy-h1 mt-2 text-ink">
+        Sunday <span class="font-extralight text-accent">Sermons</span>
+      </h1>
+      <p class="mt-4 max-w-[680px] text-[17px] leading-[1.65] text-ink-muted">
+        Missed a Sunday or want to revisit a message? Watch full Sunday services and sermons from
+        Covenant Church anytime online.
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured Playlist Player -->
+  <section class="pb-8">
+    <div class="mercy-section-card bg-accent px-6 py-12 text-white sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto max-w-[1120px]">
+        <div class="overflow-hidden rounded-[12px] bg-footer-black shadow-[0_22px_50px_rgba(0,0,0,0.3)]">
+          <div class="aspect-video w-full">
+            <iframe
+              class="h-full w-full"
+              src={CHURCH.media.youtubeEmbedUrl}
+              title="Covenant Church Sunday Sermons Playlist"
+              loading="eager"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <h2 class="mercy-h3 text-[24px] text-white sm:text-[28px]">
+              Official Covenant Church Sermon Playlist
+            </h2>
+            <p class="mt-1 text-[16px] text-white/85">
+              Use the playlist menu inside the player above to browse recent Sunday messages.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="mercy-btn-pair">
+              <a
+                href={CHURCH.media.youtubePlaylistUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mercy-btn-white"
+              >
+                Open on YouTube
+              </a>
+              <a
+                href={CHURCH.media.youtubePlaylistUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open on YouTube"
+                class="mercy-btn-icon-white"
+              >
+                <Youtube class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <a
+              href={CHURCH.media.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mercy-btn-underline-light"
+            >
+              <Facebook class="h-4 w-4" aria-hidden="true" />
+              Follow on Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worship in Person Invitation -->
+  <section class="pb-8 pt-4">
+    <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="grid grid-cols-12 gap-4 lg:col-span-6">
+          <div class="col-span-12 overflow-hidden rounded-[10px] shadow-[0_6px_18px_rgba(14,12,12,0.1)]">
+            <Image
+              src={sermonPulpitImg}
+              alt="Sunday morning Scripture preaching from the pulpit at Covenant Church"
+              class="aspect-[16/9] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <h2 class="mercy-h2 text-ink">
+            Join Us
+            <br />
+            In Person
+          </h2>
+          <p class="mt-4 text-[17px] leading-[1.65] text-ink-muted">
+            While we love sharing messages online, there’s nothing quite like worshiping together in
+            person. Join us this Sunday at 10:00 AM at {CHURCH.address.full}.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-5">
+            <div class="overflow-hidden rounded-full border-2 border-accent">
+              <Image
+                src={community6Img}
+                alt="Sanctuary pulpit and stained glass window"
+                class="h-14 w-14 object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="mercy-btn-pair">
+              <a href="/visit" class="mercy-btn-primary">
+                Plan Your Visit
+              </a>
+              <a
+                href="/visit"
+                aria-label="Plan Your Visit"
+                class="mercy-btn-icon-primary"
+              >
+                <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

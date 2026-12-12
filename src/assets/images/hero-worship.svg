@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 3300" width="2200" height="3300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Covenant Church Sunday worship sanctuary placeholder">
+  <rect width="2200" height="3300" fill="#2c2926" />
+  <!-- Warm architectural sanctuary lighting backdrop (2:3 portrait metadata like Mercy hero) -->
+  <ellipse cx="1100" cy="1150" rx="1150" ry="1250" fill="#3d3732" />
+  <path d="M520 3300 V1520 C520 1180 780 920 1100 920 C1420 920 1680 1180 1680 1520 V3300 Z" fill="#4c433b" />
+  <rect x="1084" y="1220" width="32" height="360" rx="8" fill="#ffffff" opacity="0.22" />
+  <rect x="970" y="1335" width="260" height="32" rx="8" fill="#ffffff" opacity="0.22" />
+  <text x="1100" y="1760" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="44" font-weight="600" fill="#ffffff" opacity="0.42">
+    Hero Worship Photo Placeholder (2200×3300)
+  </text>
+  <text x="1100" y="1825" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="30" fill="#ffffff" opacity="0.34">
+    src/assets/images/hero-worship.jpg
+  </text>
+</svg>

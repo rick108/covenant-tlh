@@ -1,0 +1,111 @@
+---
+import '@fontsource/montserrat/200.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/open-sans/400.css';
+import '@fontsource/open-sans/600.css';
+import '@fontsource/open-sans/700.css';
+import '../styles/global.css';
+
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { CHURCH } from '../data/church';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = `${CHURCH.displayName} — Tallahassee, FL | ${CHURCH.tagline}`,
+  description = `Join Covenant Church (Covenant Presbyterian Church) in Tallahassee, FL every Sunday at 10:00 AM. Casual dress, family-friendly worship, weekly Small Groups, and Food Outreach at 2221 Old Bainbridge Rd.`,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, CHURCH.domain).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  name: CHURCH.displayName,
+  legalName: CHURCH.legalName,
+  slogan: CHURCH.tagline,
+  url: CHURCH.domain,
+  telephone: CHURCH.phone.display,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: CHURCH.address.street,
+    addressLocality: 'Tallahassee',
+    addressRegion: 'FL',
+    postalCode: '32303',
+    addressCountry: 'US',
+  },
+  openingHours: ['Mo-Sa 09:00-21:00', 'Su 08:00-15:00'],
+  sameAs: [CHURCH.media.youtubePlaylistUrl, CHURCH.media.facebookUrl],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={CHURCH.displayName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="theme-color" content="#025cef" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-surface-white text-ink antialiased selection:bg-accent/15 selection:text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <Navbar />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      const revealEls = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in-view');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-in-view'));
+      }
+    </script>
+  </body>
+</html>

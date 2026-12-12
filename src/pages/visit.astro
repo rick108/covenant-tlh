@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Clock, Compass, MapPin, Phone, Users } from 'lucide-astro';
+
+import Layout from '../layouts/Layout.astro';
+import { CHURCH } from '../data/church';
+
+import heroWorshipImg from '../assets/images/hero-worship.jpg';
+import visitCardImg from '../assets/images/visit-card.jpg';
+import welcome3Img from '../assets/images/welcome-3.jpg';
+import smallGroupsImg from '../assets/images/small-groups.jpg';
+
+const sundayExpectations = [
+  {
+    title: 'Casual & Welcoming',
+    detail:
+      'Come as you are—jeans, casual attire, or Sunday best are all welcome in our sanctuary.',
+  },
+  {
+    title: 'Family-Friendly Worship',
+    detail:
+      'Children and families are warmly embraced in Sunday worship at 10:00 AM.',
+  },
+  {
+    title: 'Biblical Teaching',
+    detail:
+      'Christ-centered worship music paired with thoughtful, encouraging Scripture preaching.',
+  },
+  {
+    title: 'Friendly Fellowship',
+    detail:
+      'Stick around after service to meet church members and share hospitality in our fellowship hall.',
+  },
+];
+---
+
+<Layout
+  title={`Plan a Visit | ${CHURCH.displayName} Tallahassee, FL`}
+  description={`Plan your Sunday visit to ${CHURCH.displayName} at ${CHURCH.address.full}. Worship Sundays at 10:00 AM — casual dress and family-friendly.`}
+>
+  <!-- Page Header -->
+  <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
+        First Time at Covenant Church?
+      </p>
+      <h1 class="mercy-h1 mt-2 text-ink">
+        Plan Your <span class="font-extralight text-accent">Sunday</span> Visit
+      </h1>
+      <p class="mt-4 max-w-[680px] text-[17px] leading-[1.65] text-ink-muted">
+        We’re excited to meet you this Sunday! Here is everything you need to know before arriving
+        at 2221 Old Bainbridge Rd in Tallahassee.
+      </p>
+    </div>
+  </section>
+
+  <!-- Service Time, Location & Sanctuary Photo -->
+  <section class="pb-8">
+    <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h2 class="mercy-h2 text-accent">
+            Sundays
+            <br />
+            at 10:00 AM
+          </h2>
+
+          <div class="mt-6 space-y-4 text-[16px] text-ink">
+            <p class="flex items-start gap-3">
+              <MapPin class="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+              <span>
+                <strong>Location:</strong>
+                <br />
+                {CHURCH.address.street}, {CHURCH.address.cityStateZip}
+              </span>
+            </p>
+            <p class="flex items-start gap-3">
+              <Clock class="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+              <span>
+                <strong>Building Hours:</strong>
+                <br />
+                {CHURCH.hours.monSat} | {CHURCH.hours.sunday}
+              </span>
+            </p>
+            <p class="flex items-start gap-3">
+              <Users class="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+              <span>
+                <strong>Atmosphere:</strong>
+                <br />
+                {CHURCH.worship.details}
+              </span>
+            </p>
+            <p class="flex items-start gap-3">
+              <Phone class="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+              <span>
+                <strong>Questions?</strong>{' '}
+                <a href={CHURCH.phone.href} class="font-semibold text-accent underline underline-offset-4">
+                  {CHURCH.phone.display}
+                </a>
+              </span>
+            </p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <a
+              href={CHURCH.address.appleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mercy-btn-underline-accent"
+            >
+              <Compass class="h-4 w-4" aria-hidden="true" />
+              Apple Maps
+            </a>
+            <a
+              href={CHURCH.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mercy-btn-underline-accent"
+            >
+              <MapPin class="h-4 w-4" aria-hidden="true" />
+              Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-4 lg:col-span-7">
+          <div class="col-span-12 overflow-hidden rounded-[10px] shadow-[0_8px_24px_rgba(14,12,12,0.12)]">
+            <Image
+              src={heroWorshipImg}
+              alt="Sunday morning worship gathering inside the Covenant Church sanctuary"
+              class="aspect-[16/9] w-full object-cover object-[50%_75%]"
+              loading="eager"
+            />
+          </div>
+          <div class="col-span-6 overflow-hidden rounded-[10px] shadow-[0_6px_16px_rgba(14,12,12,0.1)]">
+            <Image
+              src={visitCardImg}
+              alt="Covenant stained-glass sanctuary window"
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="col-span-6 overflow-hidden rounded-[10px] shadow-[0_6px_16px_rgba(14,12,12,0.1)]">
+            <Image
+              src={smallGroupsImg}
+              alt="Smiling Covenant Church members ready to welcome visitors"
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to Expect -->
+  <section class="py-4 md:py-6">
+    <div class="mercy-section-card bg-accent px-6 py-14 text-white sm:px-10 md:px-14 md:py-16">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="mercy-h2 text-white">What To Expect</h2>
+          <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {sundayExpectations.map((item) => (
+              <div class="rounded-[10px] bg-white/10 p-6">
+                <h3 class="mercy-h3 text-[19px] text-white">{item.title}</h3>
+                <p class="mt-2 text-[15px] leading-[1.6] text-white/90">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <div class="mercy-btn-pair">
+              <a href="/contact" class="mercy-btn-white">
+                Let Us Know You’re Coming
+              </a>
+              <a
+                href="/contact"
+                aria-label="Let Us Know You’re Coming"
+                class="mercy-btn-icon-white"
+              >
+                <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-[10px] border-4 border-white/25 shadow-[0_12px_30px_rgba(0,0,0,0.22)]">
+            <Image
+              src={welcome3Img}
+              alt="Friendly Covenant Church member at fellowship table"
+              class="aspect-square w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
