@@ -5,18 +5,19 @@ import { ArrowRight, Calendar, HeartHandshake, MapPin, Users } from 'lucide-astr
 import Layout from '../layouts/Layout.astro';
 import { CHURCH } from '../data/church';
 
-import foodOutreachImg from '../assets/images/food-outreach.jpg';
-import outreachServingImg from '../assets/images/outreach-serving.jpg';
-import community2Img from '../assets/images/community-2.jpg';
-import community5Img from '../assets/images/community-5.jpg';
+import visitFellowshipImg from '../assets/images/visit-fellowship.jpg';
+import outreachServingImg from '../assets/images/outreach-serving-v2.jpg';
+import community2Img from '../assets/images/community-2-v2.jpg';
+import community5Img from '../assets/images/community-5-v2.jpg';
+import farmShareLogo from '../assets/images/farm-share-logo.jpg';
 
 const impactPoints = [
   {
     icon: Calendar,
-    label: '2nd Saturday & 3rd Wednesday',
-    title: 'Twice Every Month',
+    label: '2nd Saturday & 3rd Wednesday · 8:00–11:00 AM',
+    title: 'Covenant & D3 Farmshare',
     detail:
-      'Our church campus opens to welcome neighbors across Tallahassee on a consistent, dependable monthly rhythm.',
+      'Our Fellowship Hall opens twice every month from 8:00–11:00 AM to welcome neighbors across Tallahassee on a dependable rhythm.',
   },
   {
     icon: Users,
@@ -57,12 +58,12 @@ const impactPoints = [
   <!-- Main Photography & Overview -->
   <section class="pb-8">
     <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
-      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-start gap-10 lg:grid-cols-12">
         <div class="grid grid-cols-12 gap-4 lg:col-span-6">
           <div class="col-span-12 overflow-hidden rounded-[10px] shadow-[0_8px_24px_rgba(14,12,12,0.1)]">
             <Image
-              src={foodOutreachImg}
-              alt="Volunteers preparing food and groceries along tables at Covenant Church"
+              src={visitFellowshipImg}
+              alt="Covenant Church members and volunteers gathered along serving tables"
               class="aspect-[16/10] w-full object-cover"
               loading="eager"
             />
@@ -70,7 +71,7 @@ const impactPoints = [
           <div class="col-span-6 overflow-hidden rounded-[10px] shadow-[0_6px_16px_rgba(14,12,12,0.08)]">
             <Image
               src={outreachServingImg}
-              alt="Congregation members organizing packed trays and food tables"
+              alt="Volunteer organizing gift packages and outreach supplies by the tree"
               class="aspect-[16/10] w-full object-cover"
               loading="lazy"
             />
@@ -78,7 +79,7 @@ const impactPoints = [
           <div class="col-span-6 overflow-hidden rounded-[10px] shadow-[0_6px_16px_rgba(14,12,12,0.08)]">
             <Image
               src={community2Img}
-              alt="Young church volunteer helping organize community food packages"
+              alt="Two Covenant Church members smiling together during fellowship"
               class="aspect-[16/10] w-full object-cover"
               loading="lazy"
             />
@@ -93,14 +94,52 @@ const impactPoints = [
           </h2>
           <p class="mt-4 text-[17px] leading-[1.65] text-ink">
             Loving our neighbors in Tallahassee means meeting real, practical needs with open hands.
-            Every <strong>2nd Saturday</strong> and <strong>3rd Wednesday</strong>, members of
-            Covenant Church come together at {CHURCH.address.street} to serve roughly{' '}
+            Every <strong>2nd Saturday</strong> and <strong>3rd Wednesday</strong> from{' '}
+            <strong>8:00–11:00 AM</strong>, our Covenant &amp; D3 food ministry gathers in the
+            Fellowship Hall at {CHURCH.address.street} to serve roughly{' '}
             <strong>150 local families</strong>.
           </p>
           <p class="mt-3 text-[16px] leading-[1.65] text-ink-muted">
-            Whether you need groceries for your household or want to volunteer alongside our team,
-            we would be honored to welcome you.
+            This outreach is made possible through generous donations from our congregation and our
+            partnership with{' '}
+            <a
+              href="https://www.farmshare.org/about-us"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-accent underline underline-offset-4 hover:text-accent-dark"
+            >
+              Farm Share
+            </a>
+            —Florida’s largest independent nonprofit food bank (est. 1991), which rescues fresh,
+            surplus produce from Florida farmers and distributes groceries free of charge to local
+            families through its nearby Quincy, FL warehouse. Whether you need groceries for your
+            household or want to serve alongside us, we would be honored to welcome you.
           </p>
+
+          <div class="mt-6 flex items-center gap-4 rounded-[10px] border border-ink/10 bg-warm-base/70 px-4 py-3">
+            <a
+              href="https://www.farmshare.org/about-us"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-sm transition-transform duration-200 hover:scale-105"
+              aria-label="Visit Farm Share website"
+            >
+              <Image
+                src={farmShareLogo}
+                alt="Farm Share — No Person Goes Hungry, No Food Goes To Waste, Est. 1991"
+                class="h-14 w-14 rounded-full object-contain"
+                loading="lazy"
+              />
+            </a>
+            <div class="text-[14px] leading-snug">
+              <p class="font-display text-[11px] font-bold uppercase tracking-[0.06em] text-accent">
+                Food Outreach Partner
+              </p>
+              <p class="mt-0.5 font-semibold text-ink">
+                Farm Share · Florida’s Independent Food Bank (Est. 1991)
+              </p>
+            </div>
+          </div>
 
           <div class="mt-7 flex flex-wrap items-center gap-5">
             <div class="mercy-btn-pair">

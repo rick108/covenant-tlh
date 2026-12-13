@@ -5,8 +5,8 @@ import { Clock, Compass, Facebook, MapPin, Phone, Youtube } from 'lucide-astro';
 import Layout from '../layouts/Layout.astro';
 import { CHURCH } from '../data/church';
 
-import visitCardImg from '../assets/images/visit-card.jpg';
-import welcome1Img from '../assets/images/welcome-1.jpg';
+import smallGroupsImg from '../assets/images/small-groups.jpg';
+import welcome1Img from '../assets/images/welcome-1-v4.jpg';
 ---
 
 <Layout
@@ -17,7 +17,7 @@ import welcome1Img from '../assets/images/welcome-1.jpg';
   <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
     <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
       <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
-        {CHURCH.legalName}
+        Covenant Evangelical Presbyterian Church (EPC)
       </p>
       <h1 class="mercy-h1 mt-2 text-ink">
         Contact <span class="font-extralight text-accent">Us</span>
@@ -117,8 +117,8 @@ import welcome1Img from '../assets/images/welcome-1.jpg';
         <div class="grid grid-cols-12 gap-4 lg:col-span-6">
           <div class="col-span-12 overflow-hidden rounded-[10px] shadow-[0_8px_24px_rgba(14,12,12,0.1)]">
             <Image
-              src={visitCardImg}
-              alt="Covenant Church stained-glass sanctuary window in Tallahassee"
+              src={smallGroupsImg}
+              alt="Smiling Covenant Church members welcoming visitors in Tallahassee"
               class="aspect-[16/10] w-full object-cover"
               loading="eager"
             />
@@ -126,7 +126,7 @@ import welcome1Img from '../assets/images/welcome-1.jpg';
           <div class="col-span-5 overflow-hidden rounded-[10px] shadow-[0_6px_16px_rgba(14,12,12,0.08)]">
             <Image
               src={welcome1Img}
-              alt="Smiling senior Covenant Church member"
+              alt="Joyful young man holding up a gift during Covenant Church fellowship"
               class="aspect-[3/4] w-full object-cover"
               loading="lazy"
             />

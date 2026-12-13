@@ -1,36 +1,66 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, Coffee, Heart, Users } from 'lucide-astro';
+import { ArrowRight, BookOpen, Coffee, Heart, HeartHandshake, MapPin, Users, Utensils } from 'lucide-astro';
 
 import Layout from '../layouts/Layout.astro';
 import { CHURCH } from '../data/church';
 
 import smallGroupsImg from '../assets/images/small-groups.jpg';
-import smallGroupTableImg from '../assets/images/small-group-table.jpg';
-import community1Img from '../assets/images/community-1.jpg';
-import community4Img from '../assets/images/community-4.jpg';
+import smallGroupTableImg from '../assets/images/small-group-table-v2.jpg';
+import community1Img from '../assets/images/community-1-v2.jpg';
+import groupsFellowshipImg from '../assets/images/groups-fellowship.jpg';
+import farmShareLogo from '../assets/images/farm-share-logo.jpg';
 
 const groups = [
   {
-    icon: Users,
-    badge: 'Weekly Gathering',
-    title: 'Men’s Small Groups',
+    icon: BookOpen,
+    badge: 'Tuesdays · 6:00 PM',
+    title: 'Men’s Group',
+    subtitle: 'Christmas in the Gospels',
+    location: 'Fellowship Hall (Dinner & Study)',
     description:
-      'Men encourage one another around Scripture, honest accountability, prayer, and practical Christian living across seasons of work and family.',
+      'Men gather Tuesday evenings in the Fellowship Hall to share dinner together, study Christmas in the Gospels, and encourage one another in faith and prayer.',
+    spanClass: 'lg:col-span-2',
   },
   {
     icon: Heart,
-    badge: 'Weekly Gathering',
-    title: 'Women’s Small Groups',
+    badge: '2nd & 4th Wednesdays',
+    title: 'Women’s Group',
+    subtitle: 'The Way of Wisdom',
+    location: 'Church Parlor',
     description:
-      'Women gather weekly to study God’s Word, share life openly, pray for one another’s families, and build deep, lasting friendships.',
+      'Women meet on the 2nd and 4th Wednesdays of each month in the Parlor to study The Way of Wisdom, pray together, and build lasting friendships.',
+    spanClass: 'lg:col-span-2',
   },
   {
     icon: Coffee,
-    badge: 'Weekly Gathering',
-    title: 'Couples’ Small Groups',
+    badge: '3rd Thursday · 11:30 AM',
+    title: 'Community Group',
+    subtitle: 'Lunch & Study',
+    location: 'Fellowship Hall',
     description:
-      'Married and engaged couples meet in warm fellowship to strengthen their homes on Scripture, hospitality, and shared prayer.',
+      'A welcoming daytime gathering on the 3rd Thursday of the month featuring lunch, Scripture discussion, and warm midweek fellowship.',
+    spanClass: 'lg:col-span-2',
+  },
+  {
+    icon: Utensils,
+    badge: 'Thursdays · 6:00 PM',
+    title: 'Community Group',
+    subtitle: 'Dinner & Study',
+    location: 'Fellowship Hall (Dinner & Study)',
+    description:
+      'Church family and neighbors meet Thursday evenings in the Fellowship Hall to share dinner around the table, open Scripture, and pray together.',
+    spanClass: 'lg:col-span-3',
+  },
+  {
+    icon: HeartHandshake,
+    badge: '2nd Saturday & 3rd Wednesday · 8:00–11:00 AM',
+    title: 'Covenant & D3 Farmshare',
+    subtitle: 'Food Outreach Ministry',
+    location: 'Fellowship Hall',
+    description:
+      'Supported by generous donations from Covenant members and Farm Share—Florida’s largest independent nonprofit food bank rescuing fresh surplus produce from local farmers to distribute free of charge—our team serves ~150 local families twice a month.',
+    spanClass: 'lg:col-span-3',
   },
 ];
 ---
@@ -82,15 +112,15 @@ const groups = [
             <div class="overflow-hidden rounded-[10px] shadow-[0_4px_14px_rgba(14,12,12,0.08)]">
               <Image
                 src={smallGroupTableImg}
-                alt="Three generations of Covenant Church family smiling warmly together"
+                alt="Smiling Covenant Church couple enjoying holiday fellowship together"
                 class="aspect-[16/10] w-full object-cover"
                 loading="lazy"
               />
             </div>
             <div class="overflow-hidden rounded-[10px] shadow-[0_4px_14px_rgba(14,12,12,0.08)]">
               <Image
-                src={community4Img}
-                alt="Friendly conversation across the table at Covenant Church"
+                src={groupsFellowshipImg}
+                alt="Two Covenant Church men smiling together during small group fellowship"
                 class="aspect-[16/10] w-full object-cover"
                 loading="lazy"
               />
@@ -106,19 +136,46 @@ const groups = [
     <div class="mercy-section-card bg-accent px-6 py-14 text-white sm:px-10 md:px-14 md:py-16">
       <div class="mx-auto max-w-[1160px]">
         <h2 class="mercy-h2 text-white">Find Your Group</h2>
-        <div class="mt-9 grid grid-cols-1 gap-7 md:grid-cols-3">
+        <div class="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
           {groups.map((group) => {
             const Icon = group.icon;
             return (
-              <article class="rounded-[10px] bg-white/10 p-7">
-                <div class="flex items-center justify-between">
-                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-white/80">
-                    {group.badge}
-                  </span>
-                  <Icon class="h-5 w-5 text-white" aria-hidden="true" />
+              <article class:list={['flex flex-col justify-between rounded-[10px] bg-white/10 p-7', group.spanClass]}>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-white/85">
+                      {group.badge}
+                    </span>
+                    <Icon class="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+                  </div>
+                  <h3 class="mercy-h3 mt-3.5 text-[23px] text-white">{group.title}</h3>
+                  <p class="mt-1 font-display text-[14px] font-semibold text-white/95">
+                    {group.subtitle}
+                  </p>
+                  <p class="mt-3 text-[15px] leading-[1.65] text-white/90">{group.description}</p>
                 </div>
-                <h3 class="mercy-h3 mt-4 text-[22px] text-white">{group.title}</h3>
-                <p class="mt-3 text-[15px] leading-[1.65] text-white/90">{group.description}</p>
+                <p class="mt-5 inline-flex items-center gap-1.5 border-t border-white/15 pt-3.5 font-display text-[12px] font-semibold uppercase tracking-[0.05em] text-white/85">
+                  <MapPin class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {group.location}
+                </p>
+                {group.title === 'Covenant & D3 Farmshare' && (
+                  <a
+                    href="https://www.farmshare.org/about-us"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-4 inline-flex items-center gap-3 self-start rounded-full bg-white/15 px-3 py-1.5 transition-colors hover:bg-white/25"
+                  >
+                    <Image
+                      src={farmShareLogo}
+                      alt="Farm Share — Est. 1991"
+                      class="h-9 w-9 shrink-0 rounded-full bg-white object-contain p-0.5"
+                      loading="lazy"
+                    />
+                    <span class="font-display text-[12px] font-bold uppercase tracking-[0.05em] text-white">
+                      Farm Share Partner
+                    </span>
+                  </a>
+                )}
               </article>
             );
           })}
@@ -135,7 +192,7 @@ const groups = [
               />
             </div>
             <p class="text-[16px] text-white/95">
-              Reach out to find the current weekly meeting time and home group closest to you.
+              Most groups meet right here on campus in our Fellowship Hall or Parlor—reach out and we’ll save you a seat.
             </p>
           </div>
 

@@ -1,0 +1,39 @@
+---
+import { ArrowRight } from 'lucide-astro';
+
+import Layout from '../layouts/Layout.astro';
+import WhatWeBelieveSection from '../components/WhatWeBelieveSection.astro';
+import { CHURCH } from '../data/church';
+---
+
+<Layout
+  title={`What We Believe | ${CHURCH.displayName} Tallahassee, FL`}
+  description={`Explore the core Christian and Evangelical Presbyterian (EPC) beliefs of ${CHURCH.displayName} (${CHURCH.legalName}) summarized in the Westminster Standards.`}
+>
+  <div class="bg-warm-base pt-24 sm:pt-28">
+    <WhatWeBelieveSection />
+  </div>
+
+  <section class="bg-warm-base pb-10 pt-4">
+    <div class="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-6 px-5 sm:px-8">
+      <div>
+        <h2 class="mercy-h3 text-[22px] text-ink">Explore Our Story &amp; Leadership</h2>
+        <p class="mt-1 text-[16px] text-ink-muted">
+          Read about Covenant Church’s 1963 Tallahassee history and Pastor Rick Gernhardt.
+        </p>
+      </div>
+      <div class="mercy-btn-pair">
+        <a href="/our-story" class="mercy-btn-primary">
+          Read Our Story
+        </a>
+        <a
+          href="/our-story"
+          aria-label="Read Our Story"
+          class="mercy-btn-icon-primary"
+        >
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

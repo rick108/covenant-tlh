@@ -60,15 +60,15 @@ export const CHURCH = {
   ministries: {
     smallGroups: {
       title: 'Small Groups',
-      cadence: 'Men, Women & Couples · Weekly',
+      cadence: 'Men’s, Women’s & Community Groups · Fellowship Hall & Parlor',
       description:
-        'Men, Women, and Couples gather weekly across Tallahassee to open Scripture, pray together, and build lasting Christian friendship.',
+        'Men’s, Women’s, and Community Groups gather across the week in our Fellowship Hall and Parlor for shared meals, Scripture study, and encouragement.',
     },
     foodOutreach: {
       title: 'Food Outreach',
-      cadence: 'Every 2nd Saturday & 3rd Wednesday',
+      cadence: '2nd Saturday & 3rd Wednesday · 8:00–11:00 AM',
       description:
-        'Serving ~150 local Tallahassee families every 2nd Saturday and 3rd Wednesday with nutritious groceries, practical care, and prayer.',
+        'Partnering with D3 Farmshare in our Fellowship Hall every 2nd Saturday and 3rd Wednesday from 8:00–11:00 AM to serve ~150 local families with groceries and prayer.',
     },
   },
 } as const;

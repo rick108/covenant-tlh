@@ -1,46 +1,27 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, BookOpen, HeartHandshake, MapPin, Users } from 'lucide-astro';
+import { ArrowRight, MapPin } from 'lucide-astro';
 
 import Layout from '../layouts/Layout.astro';
+import WhatWeBelieveSection from '../components/WhatWeBelieveSection.astro';
 import { CHURCH } from '../data/church';
 
-import visitCardImg from '../assets/images/visit-card.jpg';
-import sanctuaryCloseImg from '../assets/images/sanctuary-window-close.jpg';
+import heroWorshipImg from '../assets/images/hero-worship-v2.jpg';
+import storyWelcomeWomenImg from '../assets/images/story-welcome-women.jpg';
+import pastorFamilyImg from '../assets/images/pastor-family-v2.jpg';
 import smallGroupsImg from '../assets/images/small-groups.jpg';
-import community5Img from '../assets/images/community-5.jpg';
-
-const pillars = [
-  {
-    icon: BookOpen,
-    title: 'Rooted in Scripture',
-    description:
-      'Every Sunday gathering centers on faithful, practical teaching from God’s Word so our congregation grows deeper in knowing Christ.',
-  },
-  {
-    icon: Users,
-    title: 'Warm Fellowship',
-    description:
-      'From Sunday morning worship to weekly Small Groups for Men, Women, and Couples, every generation has a place to belong.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Serving Tallahassee',
-    description:
-      'Twice every month our Food Outreach shares groceries, prayer, and encouragement with roughly 150 local families across our city.',
-  },
-];
+import storyFellowshipTrioImg from '../assets/images/story-fellowship-trio.jpg';
 ---
 
 <Layout
   title={`Our Story | ${CHURCH.displayName} Tallahassee, FL`}
-  description={`Learn more about ${CHURCH.displayName} (${CHURCH.legalName}) in Tallahassee, FL — ${CHURCH.tagline}. Join us Sundays at 10:00 AM at 2221 Old Bainbridge Rd.`}
+  description={`Read the history, Evangelical Presbyterian beliefs, and pastoral leadership of ${CHURCH.displayName} (${CHURCH.legalName}) in Tallahassee, FL.`}
 >
   <!-- Page Header -->
   <section class="bg-warm-base pb-10 pt-28 sm:pt-32">
     <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
       <p class="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
-        {CHURCH.legalName} · Tallahassee, FL
+        Covenant Evangelical Presbyterian Church (EPC)
       </p>
       <h1 class="mercy-h1 mt-2 text-ink">
         Knowing Christ <span class="font-extralight text-accent">&amp;</span> Making Him Known
@@ -50,37 +31,62 @@ const pillars = [
         time, Covenant Church is a family-friendly congregation gathering on Old Bainbridge Rd
         around Scripture, worship, and neighborhood care.
       </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href="#history"
+          class="rounded-full bg-surface-white px-5 py-2 font-display text-[13px] font-bold uppercase tracking-[0.04em] text-ink shadow-sm transition-colors hover:bg-accent hover:text-white"
+        >
+          Our History
+        </a>
+        <a
+          href="#beliefs"
+          class="rounded-full bg-surface-white px-5 py-2 font-display text-[13px] font-bold uppercase tracking-[0.04em] text-ink shadow-sm transition-colors hover:bg-accent hover:text-white"
+        >
+          What We Believe
+        </a>
+        <a
+          href="#our-pastor"
+          class="rounded-full bg-surface-white px-5 py-2 font-display text-[13px] font-bold uppercase tracking-[0.04em] text-ink shadow-sm transition-colors hover:bg-accent hover:text-white"
+        >
+          Our Pastor
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Mission & Sanctuary Feature -->
-  <section class="pb-8">
+  <!-- 1. Our Church History -->
+  <section id="history" class="scroll-mt-28 pb-8">
     <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
-      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        <div class="overflow-hidden rounded-[10px] bg-warm-base shadow-[0_8px_24px_rgba(14,12,12,0.1)] lg:col-span-6">
+      <div class="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-stretch">
+        <div class="relative overflow-hidden rounded-[10px] bg-warm-base shadow-[0_8px_24px_rgba(14,12,12,0.1)] lg:col-span-6 lg:h-full">
           <Image
-            src={visitCardImg}
-            alt="Stained-glass window and wooden sanctuary arches at Covenant Church"
-            class="aspect-[16/10] w-full object-cover"
+            src={heroWorshipImg}
+            alt="Sunday worship gathering inside Covenant Presbyterian Church sanctuary in Tallahassee"
+            class="aspect-[16/10] w-full object-cover object-[50%_72%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:w-full"
             loading="eager"
           />
         </div>
 
         <div class="lg:col-span-6">
           <h2 class="mercy-h2 text-accent">
-            A Church To
-            <br />
-            Call Home
+            Our Story
           </h2>
           <p class="mt-4 text-[17px] leading-[1.65] text-ink">
-            At {CHURCH.displayName} ({CHURCH.legalName}), everything we do flows from our mission:
-            <strong> “{CHURCH.tagline}.”</strong> We gather each Sunday at 10:00 AM with a welcoming,
-            casual atmosphere where neighbors and families come together to worship God and care
-            for one another.
+            Covenant Presbyterian Church began in <strong>1963</strong> when a small group
+            of believers started meeting together at <strong>Ruediger Elementary School</strong> in
+            Tallahassee.
           </p>
           <p class="mt-3 text-[16px] leading-[1.65] text-ink-muted">
-            Outside Sunday mornings, life happens around tables in Small Groups and alongside our
-            neighbors during Food Outreach every 2nd Saturday and 3rd Wednesday.
+            As the congregation grew, land was donated along Old Bainbridge Road and a fellowship
+            hall was constructed first—expanding over the years to include a children’s building,
+            church offices, and our permanent sanctuary.
+          </p>
+          <p class="mt-3 text-[16px] leading-[1.65] text-ink-muted">
+            For over six decades—and since 2009 under the pastoral leadership of Pastor Rick
+            Gernhardt—we have served Tallahassee as an elder-led congregation of the{' '}
+            <strong>Evangelical Presbyterian Church (EPC)</strong>, rooted in the historic
+            Reformed tradition and devoted to our mission: <strong>“{CHURCH.tagline}.”</strong>
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-4">
@@ -111,41 +117,62 @@ const pillars = [
     </div>
   </section>
 
-  <!-- Core Pillars -->
-  <section class="py-4 md:py-6">
-    <div class="mercy-section-card bg-accent px-6 py-14 text-white sm:px-10 md:px-14 md:py-16">
-      <div class="mx-auto max-w-[1160px]">
-        <h2 class="mercy-h2 text-white">What Shapes Us</h2>
-        <div class="mt-9 grid grid-cols-1 gap-7 md:grid-cols-3">
-          {pillars.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <article class="rounded-[10px] bg-white/10 p-7">
-                <div class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-accent">
-                  <Icon class="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h3 class="mercy-h3 mt-5 text-[22px] text-white">{pillar.title}</h3>
-                <p class="mt-3 text-[15px] leading-[1.65] text-white/90">
-                  {pillar.description}
-                </p>
-              </article>
-            );
-          })}
+  <!-- 2. WHAT WE BELIEVE (12 Doctrinal Cards + Pop-Out Modal) -->
+  <WhatWeBelieveSection />
+
+  <!-- 3. OUR PASTOR (Side-by-Side Photo + Bio + Action Pill matching Mercy Layout) -->
+  <section id="our-pastor" class="scroll-mt-28 py-12 md:py-16" aria-labelledby="pastor-heading">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-stretch">
+        <div class="relative overflow-hidden rounded-[12px] bg-surface-white shadow-[0_12px_30px_rgba(14,12,12,0.12)] lg:col-span-5 lg:h-full">
+          <Image
+            src={pastorFamilyImg}
+            alt="Pastor Rick Gernhardt and his wife Melinda with their sons Brayden and Bryce"
+            class="aspect-[4/3] w-full object-cover object-[50%_20%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:w-full"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="lg:col-span-7">
+          <h2 id="pastor-heading" class="mercy-h2 text-accent">
+            Our Pastor
+          </h2>
+          <p class="mt-4 text-[16px] leading-[1.68] text-ink">
+            Pastor Rick has served Covenant Presbyterian Church since <strong>2009</strong>. After double-majoring in Religious Studies and Philosophy at <strong>Westmont College</strong> (BA, 1996) and earning his Master of Divinity from <strong>Princeton Theological Seminary</strong> (M.Div., 2003), his greatest joy in ministry remains helping people know Jesus Christ through Scripture and grow together in a loving local church.
+          </p>
+          <p class="mt-3 text-[16px] leading-[1.68] text-ink">
+            He and his wife, <strong>Melinda</strong>, have been married for 26 years and have two sons, <strong>Brayden</strong> (15) and <strong>Bryce</strong> (12). Melinda teaches Elementary Art and High School Art History at Community Christian School, where Pastor Rick also teaches 8th-grade Bible and serves as baseball coach. One of his favorite parts of pastoral ministry is meeting Tallahassee neighbors and welcoming new families, and he would love to meet you this Sunday.
+          </p>
+
+          <div class="mt-7">
+            <div class="mercy-btn-pair">
+              <a href="/contact" class="mercy-btn-primary">
+                Send A Message
+              </a>
+              <a
+                href="/contact"
+                aria-label="Send A Message to Pastor Rick"
+                class="mercy-btn-icon-primary"
+              >
+                <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Visual Life Together -->
-  <section class="pb-8 pt-4">
+  <section class="pb-8 pt-2">
     <div class="mercy-section-card bg-surface-white px-6 py-12 sm:px-10 md:px-14 md:py-16">
       <div class="mx-auto max-w-[1160px]">
         <div class="grid grid-cols-1 gap-7 md:grid-cols-3">
           <div class="overflow-hidden rounded-[10px] shadow-[0_6px_18px_rgba(14,12,12,0.1)]">
             <Image
-              src={sanctuaryCloseImg}
-              alt="Detail of Covenant Church stained-glass sanctuary window"
-              class="aspect-[16/10] w-full object-cover"
+              src={storyWelcomeWomenImg}
+              alt="Two smiling Covenant Church women sharing fellowship"
+              class="aspect-[16/10] w-full object-cover object-[50%_20%]"
               loading="lazy"
             />
           </div>
@@ -159,8 +186,8 @@ const pillars = [
           </div>
           <div class="overflow-hidden rounded-[10px] shadow-[0_6px_18px_rgba(14,12,12,0.1)]">
             <Image
-              src={community5Img}
-              alt="Church family gathering together in the fellowship hall"
+              src={storyFellowshipTrioImg}
+              alt="Smiling Covenant Church members celebrating Christmas fellowship together"
               class="aspect-[16/10] w-full object-cover"
               loading="lazy"
             />
@@ -175,12 +202,12 @@ const pillars = [
             </p>
           </div>
           <div class="mercy-btn-pair">
-            <a href="/contact" class="mercy-btn-primary">
-              Connect With Us
+            <a href="/visit" class="mercy-btn-primary">
+              Plan Your Visit
             </a>
             <a
-              href="/contact"
-              aria-label="Connect With Us"
+              href="/visit"
+              aria-label="Plan Your Visit"
               class="mercy-btn-icon-primary"
             >
               <ArrowRight class="h-4 w-4" aria-hidden="true" />

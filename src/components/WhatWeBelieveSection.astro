@@ -1,0 +1,295 @@
+---
+import { ArrowUpRight, ExternalLink, X } from 'lucide-astro';
+
+interface BeliefTopic {
+  id: string;
+  title: string;
+  excerpt: string;
+  citation: string;
+  url: string;
+  linkLabel: string;
+}
+
+const beliefTopics: BeliefTopic[] = [
+  {
+    id: 'the-essentials',
+    title: 'The Essentials',
+    excerpt:
+      'As an Evangelical Presbyterian Church congregation, we stand together on the core gospel truths summarized in the EPC Essentials of Our Faith: one Triune God; Jesus Christ—truly God and truly man—who lived without sin, died as our atoning sacrifice, and rose bodily from the dead; the Holy Spirit who brings sinners to new life; salvation by grace through faith alone; the universal Church; Christ’s visible, bodily return; and the Great Commission. “In Essentials… Unity. In Non-Essentials… Liberty. In All Things… Charity.”',
+    citation: 'Evangelical Presbyterian Church — Essentials of Our Faith',
+    url: 'https://epconnect.org/about/beliefs/',
+    linkLabel: 'Read EPC Essentials',
+  },
+  {
+    id: 'bible',
+    title: 'Bible',
+    excerpt:
+      'The authority of Holy Scripture, for which it ought to be believed and obeyed, does not depend on the testimony of any person or church, but completely on God (who is truth itself), its author; and therefore it is to be received, because it is the Word of God...',
+    citation: 'Westminster Confession of Faith 1.4',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcfchapter1',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'the-triune-god',
+    title: 'The Triune God',
+    excerpt:
+      'There is only one living and true God, infinite in being and perfection, a completely pure spirit, invisible, unchangeable, eternal, almighty, completely wise, and completely holy. In the unity of the Godhead there are three persons of one substance, power, and eternity: God the Father, God the Son, and God the Holy Spirit...',
+    citation: 'Westminster Confession of Faith 2.1, 2.3',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf2',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'jesus',
+    title: 'Jesus',
+    excerpt:
+      'The Son of God, the second person in the Trinity, being very and eternal God, of one substance and equal with the Father, did, when the fullness of time had come, take upon himself human nature, with all its essential properties and common infirmities, yet without sin... So that two whole, perfect, and distinct natures, the Godhead and the manhood, were inseparably joined together in one person...',
+    citation: 'Westminster Confession of Faith 8.2',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf8',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'holy-spirit',
+    title: 'Holy Spirit',
+    excerpt:
+      'The Holy Spirit, the third person in the Trinity, proceeding from the Father and the Son, of the same substance and equal in power and glory, is, together with the Father and the Son, to be believed in, loved, obeyed, and worshiped throughout all ages...',
+    citation: 'Westminster Confession of Faith 2.3 / WLC Q. 11',
+    url: 'https://westminsterstandards.org/westminster-larger-catechism/#wlc11',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'creation',
+    title: 'Creation',
+    excerpt:
+      'It pleased God the Father, Son, and Holy Spirit, for the manifestation of the glory of his eternal power, wisdom, and goodness, in the beginning, to create, or make out of nothing, the world, and all things in it, whether visible or invisible, in the space of six days, and all very good...',
+    citation: 'Westminster Confession of Faith 4.1',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf4',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'fall',
+    title: 'Fall',
+    excerpt:
+      'Our first parents, being seduced by the subtlety and temptation of Satan, sinned in eating the forbidden fruit... Sin is any lack of conformity to, or transgression of, the law of God, and every sin, both original and actual, being contrary to God’s righteous law, brings guilt upon the sinner...',
+    citation: 'Westminster Confession of Faith 6.1, 6.6 / WSC Q. 14',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf6',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'salvation',
+    title: 'Salvation',
+    excerpt:
+      'Those whom God effectually calls, he also freely justifies: not by infusing righteousness into them, but by pardoning their sins, and by accounting and accepting their persons as righteous; not for anything wrought in them, or done by them, but for Christ’s sake alone... Faith, thus receiving and resting on Christ and his righteousness, is the sole instrument of justification...',
+    citation: 'Westminster Confession of Faith 11.1–2',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf11',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'regeneration',
+    title: 'Regeneration',
+    excerpt:
+      'All those whom God has predestined unto life, and those only, he is pleased, in his appointed and accepted time, effectually to call, by his Word and Spirit, out of that state of sin and death in which they are by nature, to grace and salvation by Jesus Christ; enlightening their minds spiritually and savingly to understand the things of God...',
+    citation: 'Westminster Confession of Faith 10.1',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf10',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'sanctification',
+    title: 'Sanctification',
+    excerpt:
+      'Sanctification is the work of God’s free grace, whereby we are renewed in the whole person after the image of God, and are enabled more and more to die unto sin, and live unto righteousness...',
+    citation: 'Westminster Shorter Catechism Q. 35 / WCF 13.1',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf13',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'the-church',
+    title: 'The Church',
+    excerpt:
+      'The catholic or universal Church, which is invisible, consists of the whole number of the elect, that have been, are, or shall be gathered into one, under Christ its Head; and is the spouse, the body, the fullness of him who fills all in all. The visible Church... consists of all those throughout the world who profess the true religion, and of their children...',
+    citation: 'Westminster Confession of Faith 25.1–2',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf25',
+    linkLabel: 'Read the Westminster Standards',
+  },
+  {
+    id: 'last-things',
+    title: 'Last Things',
+    excerpt:
+      'God has appointed a day in which he will judge the world in righteousness by Jesus Christ, to whom all power and judgment is given by the Father... As Christ would have us to be certainly persuaded that there shall be a day of judgment, both to deter all people from sin, and for the greater consolation of the godly in their adversity...',
+    citation: 'Westminster Confession of Faith 33.1, 33.3',
+    url: 'https://westminsterstandards.org/westminster-confession-of-faith/#wcf33',
+    linkLabel: 'Read the Westminster Standards',
+  },
+];
+---
+
+<section id="beliefs" class="scroll-mt-28 py-4 md:py-6" aria-labelledby="beliefs-heading">
+  <div class="mercy-section-card bg-accent px-6 py-14 text-white sm:px-10 md:px-14 md:py-20">
+    <div class="mx-auto max-w-[1160px]">
+      <h2 id="beliefs-heading" class="mercy-h2 text-white">
+        What We Believe
+      </h2>
+
+      <p class="mt-4 w-full text-[16px] leading-[1.7] text-white/95 sm:text-[17px]">
+        We are a Christ-centered, biblically grounded, and community-minded church. We are a
+        congregation of the{' '}
+        <a
+          href="https://epc.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-white underline decoration-white/60 underline-offset-4 transition-opacity hover:opacity-85"
+        >
+          Evangelical Presbyterian Church (EPC)
+        </a>
+        , and we affirm the{' '}
+        <a
+          href="https://epconnect.org/about/beliefs/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-white underline decoration-white/60 underline-offset-4 transition-opacity hover:opacity-85"
+        >
+          Essentials of Our Faith
+        </a>
+        . We believe that the Bible is the inspired, inerrant Word of God, and we affirm the
+        Westminster Standards as a sound exposition of biblical doctrine.
+      </p>
+
+      <p class="mt-4 font-display text-[14px] font-bold uppercase tracking-[0.04em] text-white/85">
+        Click on any topic below to explore our core beliefs.
+      </p>
+
+      <!-- Responsive 2-Column Top-to-Bottom Grid of 12 Doctrinal Topic Cards -->
+      <div class="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:grid-flow-col sm:grid-rows-6 sm:gap-x-5 sm:gap-y-4">
+        {beliefTopics.map((topic) => (
+          <button
+            type="button"
+            class="belief-card-trigger group flex items-center justify-between rounded-[8px] bg-white px-6 py-5 text-left text-ink shadow-[0_4px_14px_rgba(0,0,0,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-warm-base hover:shadow-[0_10px_24px_rgba(0,0,0,0.16)] focus-visible:ring-2 focus-visible:ring-white"
+            data-belief-id={topic.id}
+            data-belief-title={topic.title}
+            data-belief-excerpt={topic.excerpt}
+            data-belief-citation={topic.citation}
+            data-belief-url={topic.url}
+            data-belief-link-label={topic.linkLabel}
+            aria-haspopup="dialog"
+          >
+            <span class="font-display text-[18px] font-bold tracking-[-0.02em] text-ink">
+              {topic.title}
+            </span>
+            <ArrowUpRight
+              class="h-5 w-5 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Single Reusable Accessible Pop-Out Modal -->
+<div
+  id="belief-modal-backdrop"
+  class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/65 p-4 backdrop-blur-[2px] sm:p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="belief-modal-title"
+>
+  <div
+    id="belief-modal-dialog"
+    class="relative w-full max-w-[640px] rounded-[14px] bg-surface-white p-7 text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-9"
+  >
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
+          What We Believe
+        </p>
+        <h3
+          id="belief-modal-title"
+          class="mercy-h2 mt-1 text-[28px] text-ink sm:text-[34px]"
+        ></h3>
+      </div>
+
+      <button
+        type="button"
+        id="belief-modal-close"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-warm-base text-ink transition-colors hover:bg-accent hover:text-white"
+        aria-label="Close belief details"
+      >
+        <X class="h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    <p
+      id="belief-modal-excerpt"
+      class="mt-5 text-[16px] leading-[1.72] text-ink sm:text-[17px]"
+    ></p>
+
+    <div class="mt-7 flex flex-wrap items-center justify-start border-t border-ink/10 pt-5 text-[14px]">
+      <a
+        id="belief-modal-link"
+        href="https://westminsterstandards.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 font-semibold italic text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent-dark"
+      >
+        <span id="belief-modal-citation"></span>
+        <ExternalLink class="h-4 w-4 shrink-0 not-italic" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>('.belief-card-trigger');
+  const backdrop = document.getElementById('belief-modal-backdrop');
+  const closeBtn = document.getElementById('belief-modal-close') as HTMLButtonElement | null;
+  const titleEl = document.getElementById('belief-modal-title');
+  const excerptEl = document.getElementById('belief-modal-excerpt');
+  const citationEl = document.getElementById('belief-modal-citation');
+  const linkEl = document.getElementById('belief-modal-link') as HTMLAnchorElement | null;
+
+  let lastTrigger: HTMLButtonElement | null = null;
+
+  function openBeliefModal(trigger: HTMLButtonElement) {
+    if (!backdrop || !titleEl || !excerptEl || !citationEl) return;
+
+    lastTrigger = trigger;
+    titleEl.textContent = trigger.dataset.beliefTitle ?? '';
+    excerptEl.textContent = trigger.dataset.beliefExcerpt ?? '';
+    citationEl.textContent = trigger.dataset.beliefCitation ?? '';
+    if (linkEl && trigger.dataset.beliefUrl) {
+      linkEl.href = trigger.dataset.beliefUrl;
+    }
+
+    backdrop.classList.remove('hidden');
+    backdrop.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeBeliefModal() {
+    if (!backdrop) return;
+    backdrop.classList.add('hidden');
+    backdrop.classList.remove('flex');
+    document.body.style.overflow = '';
+    lastTrigger?.focus();
+    lastTrigger = null;
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => openBeliefModal(btn));
+  });
+
+  closeBtn?.addEventListener('click', closeBeliefModal);
+
+  backdrop?.addEventListener('click', (event) => {
+    if (event.target === backdrop) {
+      closeBeliefModal();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && backdrop && !backdrop.classList.contains('hidden')) {
+      closeBeliefModal();
+    }
+  });
+</script>

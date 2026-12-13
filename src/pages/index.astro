@@ -10,24 +10,26 @@ import Layout from '../layouts/Layout.astro';
 import { CHURCH, UPCOMING_EVENTS } from '../data/church';
 
 // Curated & optimized Covenant Church photography in src/assets/images/
-import heroWorshipImg from '../assets/images/hero-worship.jpg';
-import welcome1Img from '../assets/images/welcome-1.jpg';
-import welcome2Img from '../assets/images/welcome-2.jpg';
-import welcome3Img from '../assets/images/welcome-3.jpg';
-import community1Img from '../assets/images/community-1.jpg';
-import community2Img from '../assets/images/community-2.jpg';
-import community3Img from '../assets/images/community-3.jpg';
-import community4Img from '../assets/images/community-4.jpg';
-import community5Img from '../assets/images/community-5.jpg';
-import community6Img from '../assets/images/community-6.jpg';
+import heroWorshipImg from '../assets/images/hero-worship-v2.jpg';
+import welcome1Img from '../assets/images/welcome-1-v4.jpg';
+import welcome2Img from '../assets/images/welcome-2-v3.jpg';
+import welcome3Img from '../assets/images/welcome-3-v2.jpg';
+import community1Img from '../assets/images/community-1-v2.jpg';
+import community2Img from '../assets/images/community-2-v2.jpg';
+import community3Img from '../assets/images/community-3-v2.jpg';
+import community4Img from '../assets/images/community-4-v2.jpg';
+import community5Img from '../assets/images/community-5-v2.jpg';
+import community6Img from '../assets/images/community-6-v3.jpg';
+import community8Img from '../assets/images/community-8.jpg';
+import community9Img from '../assets/images/community-9.jpg';
 import smallGroupsImg from '../assets/images/small-groups.jpg';
-import foodOutreachImg from '../assets/images/food-outreach.jpg';
-import visitCardImg from '../assets/images/visit-card.jpg';
+import foodOutreachImg from '../assets/images/outreach-serving-v2.jpg';
+import visitCardImg from '../assets/images/visit-card-v2.jpg';
 
-import eventDessertImg from '../assets/images/event-dessert-auction.jpg';
-import eventPartyImg from '../assets/images/event-christmas-party.jpg';
-import eventCarolingImg from '../assets/images/event-caroling.jpg';
-import eventEveImg from '../assets/images/event-christmas-eve.jpg';
+import eventDessertImg from '../assets/images/event-dessert-auction-v2.jpg';
+import eventPartyImg from '../assets/images/event-christmas-party-v4.jpg';
+import eventCarolingImg from '../assets/images/event-caroling-v2.jpg';
+import eventEveImg from '../assets/images/event-christmas-eve-v3.jpg';
 
 const eventImages = {
   dessert: eventDessertImg,
@@ -41,27 +43,35 @@ const featuredEvents = UPCOMING_EVENTS.slice(0, 3);
 const communityStrip = [
   {
     src: community1Img,
-    alt: 'Church family seated together around fellowship tables at Covenant Church',
+    alt: 'Two smiling Covenant Church women together during fellowship',
   },
   {
     src: community2Img,
-    alt: 'Families and children enjoying Christmas fellowship around golden tables at Covenant Church',
+    alt: 'Two Covenant Church men smiling together at church fellowship',
   },
   {
     src: community3Img,
-    alt: 'Holiday gift exchange celebration with members gathered around wrapped presents',
+    alt: 'Holiday gift exchange celebration with member in Santa hat',
   },
   {
     src: community4Img,
-    alt: 'Father and son smiling together during church fellowship',
+    alt: 'Covenant Church member unwrapping a gift at the fellowship table',
   },
   {
     src: community5Img,
-    alt: 'Smiling member unwrapping a lantern gift beside the sanctuary wall cross',
+    alt: 'Smiling Covenant Church member gathered around the holiday table',
   },
   {
     src: community6Img,
-    alt: 'Sunday Scripture preaching in the Covenant Church sanctuary',
+    alt: 'Smiling Covenant Church woman holding a holiday gift beside the sanctuary cross',
+  },
+  {
+    src: community8Img,
+    alt: 'Two Covenant Church members opening a holiday gift together',
+  },
+  {
+    src: community9Img,
+    alt: 'Trio of Covenant Church members smiling with Christmas gifts',
   },
 ];
 
@@ -69,16 +79,16 @@ const ministryColumns = [
   {
     title: 'Small Groups',
     description:
-      'Men, Women, and Couples gather weekly across Tallahassee to grow in Scripture, pray, and share authentic Christian friendship.',
+      'Men’s, Women’s, and Community Groups gather throughout the week in our Fellowship Hall and Parlor for shared meals, Scripture study, and fellowship.',
     ctaLabel: 'Explore Groups',
     href: '/small-groups',
     image: smallGroupsImg,
-    alt: 'Covenant Church weekly Small Groups for Men, Women, and Couples',
+    alt: 'Covenant Church Men’s, Women’s, and Community Small Groups',
   },
   {
     title: 'Food Outreach',
     description:
-      'Serving ~150 local families every 2nd Saturday and 3rd Wednesday with nutritious groceries, warm hospitality, and prayer.',
+      'Covenant & D3 Farmshare serves ~150 local families every 2nd Saturday and 3rd Wednesday (8–11 AM) in the Fellowship Hall.',
     ctaLabel: 'Serve With Us',
     href: '/food-outreach',
     image: foodOutreachImg,
@@ -104,10 +114,10 @@ const ministryColumns = [
   <svg width="0" height="0" class="absolute" aria-hidden="true">
     <defs>
       <clipPath id="mercy-pill-clip" clipPathUnits="objectBoundingBox">
-        <path d="M 0.56 0.02 C 0.78 -0.02 0.99 0.10 0.96 0.30 L 0.56 0.91 C 0.41 1.02 0.05 0.94 0.06 0.72 L 0.44 0.12 C 0.47 0.06 0.51 0.03 0.56 0.02 Z" />
+        <path d="M 0.5197 0.0950 A 0.2586 0.1958 0 0 1 0.9631 0.2967 L 0.4803 0.9050 A 0.2586 0.1958 0 0 1 0.0369 0.7033 Z" />
       </clipPath>
       <clipPath id="mercy-teardrop-clip" clipPathUnits="objectBoundingBox">
-        <path d="M 0.62 0.04 C 0.68 0.01 0.74 0.05 0.79 0.14 L 0.96 0.52 C 1.03 0.76 0.84 0.99 0.52 0.99 C 0.22 0.99 0.01 0.80 0.06 0.56 C 0.10 0.38 0.36 0.16 0.62 0.04 Z" />
+        <path d="M 0.5000 0.0080 L 0.9286 0.4850 A 0.5000 0.3400 0 1 1 0.0714 0.4850 Z" />
       </clipPath>
     </defs>
   </svg>
@@ -189,13 +199,13 @@ const ministryColumns = [
        ========================================================= -->
   <section
     id="time-location"
-    class="reveal-section bg-warm-base py-12 md:py-20"
+    class="reveal-section flex min-h-[calc(100vh-140px)] items-center bg-warm-base pb-16 pt-8 md:pb-24 md:pt-12"
     aria-labelledby="sunday-welcome-heading"
   >
-    <div class="mx-auto max-w-[1380px] px-5 sm:px-8">
-      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+    <div class="mx-auto w-full max-w-[1380px] px-5 sm:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
         <!-- Left Copy & Map Buttons -->
-        <div class="max-w-[460px] lg:col-span-5">
+        <div class="max-w-[400px] lg:col-span-4">
           <h2
             id="sunday-welcome-heading"
             class="mercy-h2 text-ink"
@@ -236,41 +246,41 @@ const ministryColumns = [
           </div>
         </div>
 
-        <!-- Right: 3 Slanted Capsule & Teardrop Floating Photos -->
-        <div class="lg:col-span-7">
-          <div class="grid grid-cols-12 items-end gap-2 sm:gap-3">
+        <!-- Right: Mercy-Proportioned Equal Capsules + Symmetrical Pointed Teardrop -->
+        <div class="lg:col-span-8">
+          <div class="relative mx-auto w-full aspect-[676/430]">
             <div
-              class="float-photo-a col-span-5 overflow-hidden"
+              class="float-photo-a absolute left-0 top-0 h-[99.77%] w-[48.05%] overflow-hidden"
               style="clip-path: url(#mercy-pill-clip);"
             >
               <Image
                 src={welcome1Img}
-                alt="Smiling senior member welcoming visitors to Covenant Church"
-                class="aspect-[3/4] w-full scale-100 object-cover transition-transform duration-500 hover:scale-105"
+                alt="Joyful young man holding up a tumbler gift during Covenant Church fellowship"
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
             </div>
 
             <div
-              class="float-photo-b col-span-4 -ml-4 overflow-hidden sm:-ml-10"
+              class="float-photo-b absolute left-[38.31%] top-0 h-[99.77%] w-[48.05%] overflow-hidden"
               style="clip-path: url(#mercy-pill-clip);"
             >
               <Image
                 src={welcome2Img}
-                alt="Young member standing by the sanctuary stained-glass window and Christmas tree"
-                class="aspect-[3/4] w-full scale-100 object-cover transition-transform duration-500 hover:scale-105"
+                alt="Covenant Church member smiling while unwrapping a Christmas gift"
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
             </div>
 
             <div
-              class="float-photo-a col-span-3 -ml-4 overflow-hidden sm:-ml-8"
+              class="float-photo-a absolute bottom-0 left-[75.8%] h-[57.47%] w-[24.85%] overflow-hidden"
               style="clip-path: url(#mercy-teardrop-clip);"
             >
               <Image
                 src={welcome3Img}
-                alt="Smiling Covenant Church member during Sunday fellowship"
-                class="aspect-square w-full scale-100 object-cover transition-transform duration-500 hover:scale-105"
+                alt="Smiling Covenant Church member holding a wrapped Christmas gift"
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
             </div>
